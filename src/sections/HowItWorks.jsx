@@ -12,7 +12,7 @@ export default function HowItWorks() {
         <div className="hero-info">
           <span className="section-subtitle">03. Funcionamento</span>
           <h1 className="section-title">Como Funciona?</h1>
-          <p>
+          <p className="info-text">
             O funcionamento da placa de vídeo baseia-se no processamento de informações gráficas enviadas pelo computador para gerar imagens na tela. Para isso, esse componente recebe dados do sistema, interpreta comandos visuais e organiza os elementos necessários para que cada imagem seja exibida corretamente no monitor.
             As imagens apresentadas são compostas por milhões de pequenos pontos chamados pixels, e cada um deles precisa receber definições de cor, brilho e posição. A placa de vídeo realiza esse gerenciamento em alta velocidade, permitindo que vídeos, animações e gráficos sejam exibidos de forma nítida e fluida.
             Nesse processo, a CPU envia comandos e dados para a placa de vídeo, informando o que deve ser exibido. Em seguida, a placa processa essas informações por meio de seu chip gráfico, organizando os pixels e gerando a imagem que será transmitida ao monitor.

@@ -60,15 +60,15 @@ export default function Markets() {
           <div className="val-grid">
             <div className="val-item">
               <h4>Monopólio em IA</h4>
-              <p>Dono de 80% do mercado de chips para data centers e modelos como ChatGPT.</p>
+              <p>A NVIDIA domina grande parte do mercado global de chips voltados para inteligência artificial, sendo responsável por cerca de 80% dos processadores utilizados em data centers. Suas GPUs são amplamente usadas no treinamento e execução de modelos avançados, incluindo sistemas como o ChatGPT. Esse domínio se deve à alta performance de suas placas e ao forte investimento em pesquisa e desenvolvimento.</p>
             </div>
             <div className="val-item">
               <h4>Valor de Trilhões</h4>
-              <p>Sua tecnologia é a base da nova economia digital, valendo mais que países inteiros.</p>
+              <p>A NVIDIA atingiu um valor de mercado na casa dos trilhões de dólares, impulsionada principalmente pela demanda por inteligência artificial. Sua tecnologia é considerada essencial para a nova economia digital, sendo utilizada por grandes empresas, governos e centros de pesquisa ao redor do mundo. Esse crescimento reflete o papel central da empresa na transformação tecnológica atual.</p>
             </div>
             <div className="val-item">
               <h4>CUDA Ecosystem</h4>
-              <p>Não apenas hardware: o software CUDA prende desenvolvedores ao seu sistema.</p>
+              <p>Mais do que hardware, a NVIDIA construiu um ecossistema completo com o CUDA, uma plataforma que permite aos desenvolvedores utilizar o poder das GPUs para diversas aplicações. Isso cria uma forte dependência tecnológica, pois muitas soluções são desenvolvidas especificamente para esse ambiente, consolidando ainda mais o domínio da empresa.</p>
             </div>
           </div>
         </motion.div>

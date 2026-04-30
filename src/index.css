@@ -113,213 +113,96 @@ section {
 }
 
 /* =========================================
-   3. HERO SECTION
+   3. NAVBAR
    ========================================= */
-#hero {
-  position: relative;
-  height: 100vh;
-  width: 100%;
-  background: #000;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-.hero-background {
-  position: absolute;
+/* Navbar Style */
+.navbar {
+  position: fixed;
   top: 0;
-  left: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  z-index: 0;
-}
-
-/* Efeito de Grade (Grid) */
-.grid-overlay {
-  position: absolute;
-  width: 200%;
-  height: 200%;
-  top: -50%;
-  left: -50%;
-  background-image: 
-    linear-gradient(rgba(118, 185, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(118, 185, 0, 0.05) 1px, transparent 1px);
-  background-size: 60px 60px;
-  transform: perspective(500px) rotateX(60deg);
-  animation: moveGrid 20s linear infinite;
-  opacity: 0.3;
-}
-
-/* Névoa de luz verde no topo e embaixo */
-.glow-top {
-  position: absolute;
-  top: -10%;
-  right: -5%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, rgba(118, 185, 0, 0.15) 0%, transparent 70%);
-  filter: blur(80px);
-}
-
-.glow-bottom {
-  position: absolute;
-  bottom: -10%;
-  left: -5%;
-  width: 40vw;
-  height: 40vw;
-  background: radial-gradient(circle, rgba(118, 185, 0, 0.1) 0%, transparent 70%);
-  filter: blur(80px);
-}
-
-/* Animação para a grade se mover */
-@keyframes moveGrid {
-  from { transform: perspective(500px) rotateX(60deg) translateY(0); }
-  to { transform: perspective(500px) rotateX(60deg) translateY(60px); }
-}
-
-.hero-layout, .hero-bg-text {
-  position: relative;
-  z-index: 10;
-}
-
-/* Layout Flex Lado a Lado */
-.hero-layout {
+  height: 80px;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 10000;
+  border-bottom: 2px solid #111;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  z-index: 10;
 }
 
-/* Lado Esquerdo - Informações */
-.hero-info {
-  flex: 1;
-  text-align: left;
-}
 
-.hero-info .badge {
-  color: var(--color-brand-nvidia);
-  font-weight: bold;
-  letter-spacing: 2px;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 15px;
-}
-
-.hero-info h1 {
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  font-weight: 900;
-  line-height: 1;
-  margin-bottom: 20px;
-  color: #fff;
-}
-
-.hero-info p {
-  color: #999;
-  font-size: 1.1rem;
-  max-width: 500px;
-  margin-bottom: 35px;
-  line-height: 1.6;
-}
-
-/* Botões Estilizados */
-.hero-cta {
+.nav-menu {
   display: flex;
-  align-items: center;
-  gap: 25px;
+  list-style: none;
+  gap: 20px;
+  padding-left: 40px;
 }
 
-.btn-link {
-  background: transparent;
-  border: none;
-  color: #fff;
-  font-weight: bold;
-  cursor: pointer;
-  text-transform: uppercase;
+.nav-menu a {
+  color: #888;
+  text-decoration: none;
   font-size: 0.9rem;
   transition: 0.3s;
 }
 
-.btn-link span {
-  color: var(--color-brand-nvidia);
-  margin-left: 5px;
+.nav-menu a:hover {
+  color: #76B900;
 }
 
-.btn-link:hover {
-  color: var(--color-brand-nvidia);
+/* Ajuste de Espaçamento para o conteúdo não ficar sob a Nav */
+section {
+  padding-top: 100px;
 }
 
-/* Lado Direito - GPU */
-.gpu-container {
-  flex: 1.2;
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
-}
-
-.gpu-image-side {
-  width: 110%; /* Ligeiramente maior para impacto */
-  height: auto;
-  z-index: 5;
-  filter: drop-shadow(0 20px 50px rgba(0,0,0,0.9));
-  animation: floatSide 6s ease-in-out infinite;
-}
-
-/* Reflexo e Glow Verde Lateral */
-.gpu-glow-side {
-  position: absolute;
-  top: 50%;
-  right: -10%;
-  width: 80%;
-  height: 60%;
-  background: var(--color-brand-nvidia);
-  filter: blur(140px);
-  opacity: 0.15;
-  z-index: 1;
-}
-
-/* Texto Vazado ao Fundo (Atrás de tudo) */
-.hero-bg-text {
-  position: absolute;
-  right: -5%;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
-  pointer-events: none;
-}
-
-.outline-text {
-  font-size: 25vw;
-  font-weight: 900;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.03);
-  margin: 0;
-  letter-spacing: -0.05em;
-}
-
-/* Animação Suave */
-@keyframes floatSide {
-  0%, 100% { transform: translateY(0) rotate(1deg); }
-  50% { transform: translateY(-15px) rotate(1deg); }
-}
-
-/* Ajuste para telas menores */
+/* --- MENU MOBILE (MEDIA QUERY) --- */
 @media (max-width: 1024px) {
-  .hero-layout {
-    flex-direction: column-reverse;
-    text-align: center;
-    padding-top: 100px;
-  }
-  .hero-info {
-    text-align: center;
+  .menu-toggle {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    padding: 10px;
+    z-index: 10002;
   }
-  .gpu-image-side {
-    width: 90%;
+
+  .menu-toggle span {
+    width: 28px;
+    height: 2px;
+    background: #76B900;
+    transition: 0.4s;
+  }
+
+  /* Transformação em X quando ativo */
+  .menu-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+  .menu-toggle.active span:nth-child(2) { opacity: 0; }
+  .menu-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -7px); }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Escondido */
+    width: 290px;
+    height: 100vh;
+    background: #080808;
+    flex-direction: column;
+    padding: 40px 40px;
+    transition: 0.5s ease-in-out;
+    border-left: 1px solid #111;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+  }
+
+  .nav-menu.active {
+    right: 0; /* Desliza para dentro */
+  }
+
+  .nav-menu li {
+    width: 100%;
+    border-bottom: 1px solid #111;
+    padding: 15px 0;
+  }
+
+  .nav-menu li a {
+    font-size: 1.1rem;
+    display: block;
   }
 }
 
@@ -440,51 +323,158 @@ section {
   z-index: -1;
 }
 
+/* --- MEDIA QUERY: TIMELINE HORIZONTAL (AJUSTADO) --- */
+@media (max-width: 768px) {
+  .history-horizontal {
+    /* Aumentamos o padding-top para o texto não ficar sob a Navbar */
+    padding: 110px 0 60px 0; 
+    height: auto;
+    display: block;
+  }
+
+  .horizontal-scroll-container {
+    /* Removemos margens negativas que podem causar deslocamento estranho */
+    margin-top: 40px;
+    padding-bottom: 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+}
+
 /* =========================================
    5. WHAT IS (Ponto 2)
    ========================================= */
-.gpu-3d-container {
+/* Container Principal (Fixa a tela) */
+.whatis-screen {
+  height: 100vh;
   width: 100%;
-  height: 500px;
-  position: relative;
-  cursor: grab;
-  background: radial-gradient(circle, rgba(118, 185, 0, 0.05) 0%, transparent 70%);
-  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  overflow: hidden; /* Proíbe a rolagem da página inteira */
+  padding: 50px 5% 0 5%; /* Respiro extra no topo para a Navbar */
 }
 
-.gpu-3d-container:active {
-  cursor: grabbing;
-}
-
-.hint-3d {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #76B900;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  opacity: 0.6;
-  pointer-events: none;
-}
-
-/* Garante que o layout hero continue dividindo 50/50 */
-.hero-layout {
+.content-wrapper {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  gap: 40px;
+  width: 100%;
+  max-width: 1200px;
   align-items: center;
 }
 
-@media (max-width: 992px) {
-  .hero-layout {
-    grid-template-columns: 1fr;
-  }
-  .gpu-3d-container {
-    height: 350px;
-  }
+/* Painel de Informação */
+.info-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 80vh; /* Não deixa o painel crescer mais que a tela */
 }
+
+/* ESTILO DO SCROLL INTERNO */
+.scrollable-text {
+  max-height: 250px; /* Altura limite para o texto */
+  overflow-y: auto;  /* Ativa o scroll vertical se o texto passar do limite */
+  margin-bottom: 30px;
+  padding-right: 15px; /* Espaço para a barra de scroll não cobrir o texto */
+}
+
+/* Customização da Barra de Scroll para ficar bonita */
+.scrollable-text::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollable-text::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+.scrollable-text::-webkit-scrollbar-thumb {
+  background: #76B900;
+  border-radius: 10px;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 10px 0 20px 0;
+}
+
+.description {
+  color: #aaa;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.visual-panel {
+  width: 100%;
+  height: 500px; /* Altura fixa é ESSENCIAL */
+  background: #000;
+  border-radius: 20px;
+  border: 1px solid #111;
+  position: relative;
+  overflow: hidden;
+}
+
+.hardware-display {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Garante que o Canvas ocupe todo o espaço */
+canvas {
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* Botões Compactos */
+.btn-group {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-sm-green {
+  background: #76B900;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.btn-sm-outline {
+  border: 1px solid #333;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+
+.overlay-text {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-family: monospace;
+  font-size: 0.6rem;
+  color: #333;
+}
+
+
+/* Responsividade: No mobile, ele volta a ter scroll para não quebrar */
+@media (max-width: 768px) {
+  .whatis-screen { height: auto; padding: 100px 20px; overflow: visible; }
+  .content-wrapper { grid-template-columns: 1fr; }
+  .title { font-size: 2.2rem; }
+}
+
 /* =========================================
    6. HOW IT WORKS & COMPONENTS (Pontos 3 e 4)
    ========================================= */
@@ -650,10 +640,7 @@ section {
 }
 
 /* Garante que o conteúdo fique acima da animação */
-.hero-layout {
-  position: relative;
-  z-index: 2;
-}
+
 
 .canvas-wrapper {
   position: relative;
@@ -674,16 +661,164 @@ section {
   background: radial-gradient(circle at 50% 50%, rgba(118, 185, 0, 0.05) 0%, transparent 70%);
 }
 
-/* Responsividade */
+/* --- MEDIA QUERY: COMPONENTS & HOW IT WORKS --- */
 @media (max-width: 992px) {
-  .components-grid {
-    grid-template-columns: 1fr;
+  .components-section, #how-it-works {
+    /* Espaço extra no topo para a Navbar e respiro no fundo */
+    padding: 120px 0px 60px 0px !important;
+    height: auto !important;
+    display: block;
   }
+
+  .components-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+    align-items: center; /* Centraliza o box de scroll e a imagem */
+  }
+
+  /* Ajuste do Box de Scroll (Hardware Explorer) */
+/* 1. O Texto/Explorer fica em cima */
+  .hardware-explorer {
+    order: 1; 
+    width: 100%;
+    height: 400px !important; /* Altura para o box de texto */
+  }
+
+  .explorer-scroll {
+    /* Garante que o scroll interno funcione sem travar a página */
+    overscroll-behavior: contain;
+  }
+
+  /* Ajuste da Imagem Técnica / Moldura */
+  .tech-frame {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    order: 2; /* Imagem embaixo no mobile */
+  }
+
+  /* Ajuste do Canvas 3D (How It Works) */
   .canvas-wrapper {
-    height: 400px;
+    height: 350px !important;
+    width: 100%;
+    max-width: 410px;
+    margin: 20px auto 0;
+  }
+
+  .hardware-card {
+    padding: 15px; /* Cards internos menores para economizar espaço vertical */
+    gap: 15px;
+  }
+
+  .card-text h3 {
+    font-size: 1rem;
+  }
+
+  .card-text p {
+    font-size: 0.85rem;
+  }
+
+  /* Títulos da Seção centralizados */
+  .section-title, .section-subtitle {
+    text-align: center;
+    width: 100%;
+  }
+
+  .section-title {
+    font-size: 2.2rem !important;
+    margin-bottom: 20px;
   }
 }
 
+#how-it-works {
+  position: relative;
+  padding: 120px 0;
+  background: #000;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center; /* Centraliza verticalmente na tela */
+}
+
+.hero-layout {
+  display: flex;
+  align-items: center; /* Alinha o texto com o meio da imagem */
+  justify-content: space-between;
+  gap: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Lado do Texto */
+.hero-info {
+  flex: 1; /* Ocupa metade do espaço */
+}
+
+.section-subtitle {
+  color: #76B900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.info-text {
+  color: #888;
+  line-height: 1.8;
+  font-size: 1rem;
+  margin-top: 20px;
+  text-align: justify;
+}
+
+/* Lado da Imagem */
+.gpu-container {
+  flex: 1; /* Ocupa a outra metade */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gpu-container img {
+  width: 100%;
+  max-width: 550px; /* Evita que a imagem fique gigante */
+  height: auto;
+  filter: drop-shadow(0 0 30px rgba(118, 185, 0, 0.2));
+  border-radius: 20px;
+  transition: transform 0.5s ease;
+}
+
+.gpu-container img:hover {
+  transform: scale(1.02);
+}
+
+/* --- MEDIA QUERY: MOBILE --- */
+@media (max-width: 992px) {
+  #how-it-works {
+    padding: 140px 20px 80px;
+    height: auto !important;
+  }
+
+  .hero-layout {
+    flex-direction: column; /* Empilha no mobile */
+    text-align: center;
+    gap: 40px;
+  }
+
+  .info-text {
+    text-align: center; /* Centraliza texto no mobile */
+  }
+
+  .gpu-container {
+    width: 100%;
+  }
+
+  .gpu-container img {
+    max-width: 100%; /* Imagem ajusta à tela do celular */
+  }
+}
 
 /* =========================================
    7. TYPES (Ponto 5)
@@ -720,6 +855,34 @@ section {
   font-weight: bold;
 }
 
+/* --- MEDIA QUERY: TYPES (MOBILE) --- */
+@media (max-width: 768px) {
+  #types {
+    /* No mobile, permitimos o scroll natural se houver muitos cards */
+    height: auto !important;
+    min-height: 100vh;
+    padding-top: 120px; /* Afasta da Navbar */
+    padding-bottom: 60px;
+  }
+
+  .types-grid {
+    /* Garante que os cards fiquem um embaixo do outro sem quebrar a largura */
+    grid-template-columns: 1fr; 
+    gap: 15px;
+  }
+
+  .type-card {
+    padding: 25px;
+    /* Evita que o card fique gigante, mantendo o conteúdo centralizado */
+    max-width: 100%; 
+  }
+
+  .section-title {
+    font-size: 2rem !important;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+}
 /* =========================================
    8. MARKETS & NVIDIA (Ponto 6)
    ========================================= */
@@ -907,10 +1070,10 @@ section {
 
 /* Card Estilo Seção 01 */
 .app-card-s7 {
-  width: 380px;
+  width: 355px;
   background: #080808;
   border: 1px solid #151515;
-  padding: 40px;
+  padding: 10px;
   border-radius: 24px;
   flex-shrink: 0;
   position: relative;
@@ -964,7 +1127,7 @@ section {
   width: 0%;
   height: 3px;
   background: #76B900;
-  transition: 0.4s ease;
+  transition: all 0.4s ease;
   transform: translateX(-50%);
 }
 
@@ -1008,6 +1171,46 @@ section {
 @keyframes moveLine {
   0% { left: -30%; }
   100% { left: 100%; }
+}
+
+@media (max-width: 768px) {
+  .apps-section-horizontal {
+    /* Afasta do topo (Navbar) e garante que a seção não trave a altura */
+    padding: 100px 0 80px 0 !important;
+    height: auto !important;
+    overflow: hidden;
+  }
+
+  .apps-scroll-wrapper {
+    margin-top: 30px;
+    display: block;
+    width: 100%;
+    overflow-x: auto; /* Habilita o scroll */
+    -webkit-overflow-scrolling: touch; /* Scroll suave no mobile */
+    cursor: grab;
+    /* Esconde a barra mas mantém a função */
+    scrollbar-width: none; 
+  }
+
+  .apps-track {
+    display: inline-flex !important; 
+    gap: 20px;
+    padding-left: 20px;
+    padding-right: 60px !important; 
+    width: auto !important;
+  }
+
+  .app-card-s7 {
+    /* Largura fixa para mobile para garantir consistência */
+    width: 246px !important;
+    padding: 10px;
+  }
+
+  /* Garante que o indicador de scroll acompanhe o layout */
+  .scroll-indicator {
+    margin-top: 20px;
+    opacity: 0.6;
+  }
 }
 
 /* =========================================
@@ -1087,7 +1290,11 @@ section {
 
 /* Responsividade */
 @media (max-width: 768px) {
-  .guide-content-box { padding: 30px; }
+  .guide-clean-section {
+    padding: 120px 20px;
+    height: auto;
+  }
+  .guide-content-box { padding: 40px; }
   .guide-row { gap: 15px; }
   .guide-row p { font-size: 1rem; }
 }
@@ -1328,7 +1535,7 @@ section {
   .conclusion-card { height: auto; padding: 30px; }
   .conclusion-grid { grid-template-columns: 1fr; }
   .conclusion-details-scroll { 
-    height: 300px; 
+    height: 600px; 
     border-left: none; 
     border-top: 1px solid #151515; 
     padding: 20px 0; 
@@ -1420,7 +1627,124 @@ section {
   border: 1px dashed #333;
 }
 
-/* Responsividade */
-@media (max-width: 1100px) {
-  .maintenance-mural { grid-template-columns: 1fr; }
+@media (max-width: 992px) {
+  .maintenance-section {
+    /* Afasta do topo para não sumir atrás da Navbar */
+    padding: 120px 0px 60px 0px !important;
+    height: auto !important;
+  }
+
+  .intro-text {
+    text-align: center;
+    margin: 0 auto 40px;
+    font-size: 1rem;
+    width: 100%;
+  }
+
+  /* Transforma o grid de 3 colunas em 1 coluna vertical */
+  .maintenance-mural {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* Espaço entre as seções (Mural, Segurança e Profunda) */
+    width: 100%;
+    max-width: 600px; /* Mantém uma largura elegante no celular */
+    margin: 0 auto;
+  }
+
+  .column-title {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Ajustes de preenchimento para os containers não ficarem gigantes */
+  .safety-theme, .deep-theme {
+    padding: 25px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mural-card {
+    padding: 20px;
+  }
+
+  .pro-tip {
+    text-align: center;
+  }
+
+  /* Títulos da seção (caso existam no seu HTML) */
+  .section-title {
+    text-align: center;
+    font-size: 2rem !important;
+    margin-bottom: 20px;
+  }
+}
+
+/* --- SEÇÃO REFERÊNCIAS --- */
+.references-section {
+  padding: 100px 0;
+  background: #000;
+  color: #fff;
+}
+
+.ref-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 15px;
+  list-style: none;
+  margin-top: 40px;
+}
+
+.ref-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #080808;
+  padding: 15px;
+  border: 1px solid #151515;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.ref-item:hover {
+  border-color: #76B900;
+  transform: translateX(10px);
+}
+
+.ref-number {
+  color: #76B900;
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.ref-link {
+  color: #888;
+  text-decoration: none;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: 0.3s;
+}
+
+.ref-item:hover .ref-link {
+  color: #fff;
+}
+
+/* --- MEDIA QUERY (MOBILE) --- */
+@media (max-width: 768px) {
+  .references-section {
+    padding: 120px 20px 60px; /* Evita que a Navbar esconda o título */
+  }
+
+  .ref-list {
+    grid-template-columns: 1fr; /* Lista em coluna única no celular */
+  }
+
+  .ref-item:hover {
+    transform: none; /* Remove o efeito de deslizar no mobile para não bugar o scroll */
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2rem !important;
+  }
 }
