@@ -154,7 +154,7 @@ section {
 }
 
 /* --- MENU MOBILE (MEDIA QUERY) --- */
-@media (max-width: 1024px) {
+@media (max-width: 720px) {
   .menu-toggle {
     display: flex;
     flex-direction: column;
@@ -324,7 +324,7 @@ section {
 }
 
 /* --- MEDIA QUERY: TIMELINE HORIZONTAL (AJUSTADO) --- */
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .history-horizontal {
     /* Aumentamos o padding-top para o texto não ficar sob a Navbar */
     padding: 110px 0 60px 0; 
@@ -469,7 +469,7 @@ canvas {
 
 
 /* Responsividade: No mobile, ele volta a ter scroll para não quebrar */
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .whatis-screen { height: auto; padding: 100px 20px; overflow: visible; }
   .content-wrapper { grid-template-columns: 1fr; }
   .title { font-size: 2.2rem; }
@@ -662,7 +662,7 @@ canvas {
 }
 
 /* --- MEDIA QUERY: COMPONENTS & HOW IT WORKS --- */
-@media (max-width: 992px) {
+@media (max-width: 720px) {
   .components-section, #how-it-works {
     /* Espaço extra no topo para a Navbar e respiro no fundo */
     padding: 120px 0px 60px 0px !important;
@@ -795,7 +795,7 @@ canvas {
 }
 
 /* --- MEDIA QUERY: MOBILE --- */
-@media (max-width: 992px) {
+@media (max-width: 720px) {
   #how-it-works {
     padding: 140px 20px 80px;
     height: auto !important;
@@ -856,7 +856,7 @@ canvas {
 }
 
 /* --- MEDIA QUERY: TYPES (MOBILE) --- */
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   #types {
     /* No mobile, permitimos o scroll natural se houver muitos cards */
     height: auto !important;
@@ -1027,7 +1027,7 @@ canvas {
 }
 
 /* Responsividade */
-@media (max-width: 992px) {
+@media (max-width: 720px) {
   .market-split { grid-template-columns: 1fr; }
   .val-grid { grid-template-columns: 1fr; gap: 20px; }
   .nvidia-glitch-title { font-size: 2.2rem; }
@@ -1173,7 +1173,7 @@ canvas {
   100% { left: 100%; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .apps-section-horizontal {
     /* Afasta do topo (Navbar) e garante que a seção não trave a altura */
     padding: 100px 0 80px 0 !important;
@@ -1289,7 +1289,7 @@ canvas {
 }
 
 /* Responsividade */
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .guide-clean-section {
     padding: 120px 20px;
     height: auto;
@@ -1410,7 +1410,7 @@ canvas {
 }
 
 /* Responsividade para Celular */
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .timeline-line { left: 20px; }
   .timeline-item { width: 100%; margin-left: 0 !important; padding-left: 50px !important; text-align: left !important; }
   .timeline-item.left { justify-content: flex-start; padding-right: 0; }
@@ -1531,7 +1531,7 @@ canvas {
   pointer-events: none;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 720px) {
   .conclusion-card { height: auto; padding: 30px; }
   .conclusion-grid { grid-template-columns: 1fr; }
   .conclusion-details-scroll { 
@@ -1627,7 +1627,7 @@ canvas {
   border: 1px dashed #333;
 }
 
-@media (max-width: 992px) {
+@media (max-width: 720px) {
   .maintenance-section {
     /* Afasta do topo para não sumir atrás da Navbar */
     padding: 120px 0px 60px 0px !important;
@@ -1730,7 +1730,7 @@ canvas {
 }
 
 /* --- MEDIA QUERY (MOBILE) --- */
-@media (max-width: 768px) {
+@media (max-width: 720px) {
   .references-section {
     padding: 120px 20px 60px; /* Evita que a Navbar esconda o título */
   }
