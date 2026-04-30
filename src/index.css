@@ -701,9 +701,9 @@ canvas {
 
   /* Ajuste do Canvas 3D (How It Works) */
   .canvas-wrapper {
-    height: 350px !important;
+    height: 280px;
     width: 100%;
-    max-width: 410px;
+    max-width: 320px;
     margin: 20px auto 0;
   }
 
